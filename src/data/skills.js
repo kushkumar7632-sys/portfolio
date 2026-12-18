@@ -1,0 +1,56 @@
+export const skillCategories = [
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    subtitle: 'Responsive UI & client interactivity',
+    iconName: 'Layout',
+    accent: 'indigo',
+    skills: [
+      { name: 'HTML5', tag: 'Semantic Markup' },
+      { name: 'CSS3', tag: 'Flexbox & Grid' },
+      { name: 'JavaScript', tag: 'ES6+ & DOM' },
+      { name: 'Bootstrap', tag: 'UI Components' },
+      { name: 'Tailwind CSS', tag: 'Utility-First UI' },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend & Databases',
+    subtitle: 'Server logic, MVC & data modeling',
+    iconName: 'Server',
+    accent: 'blue',
+    skills: [
+      { name: 'PHP', tag: 'Server Scripting' },
+      { name: 'Laravel 12', tag: 'MVC Framework' },
+      { name: 'MySQL', tag: 'Relational DB' },
+      { name: 'PHP MySQLi', tag: 'SQL Queries' },
+    ],
+  },
+  {
+    id: 'languages',
+    title: 'Programming Languages',
+    subtitle: 'Core CS & algorithmic foundations',
+    iconName: 'Code2',
+    accent: 'purple',
+    skills: [
+      { name: 'C', tag: 'Fundamentals' },
+      { name: 'C++', tag: 'DSA & STL' },
+      { name: 'Python', tag: 'Scripting' },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools & Technologies',
+    subtitle: 'Workflow, bundling & local servers',
+    iconName: 'Wrench',
+    accent: 'cyan',
+    skills: [
+      { name: 'Git', tag: 'Version Control' },
+      { name: 'GitHub', tag: 'Collaboration' },
+      { name: 'VS Code', tag: 'IDE' },
+      { name: 'XAMPP', tag: 'Local Stack' },
+      { name: 'phpMyAdmin', tag: 'DB Admin' },
+      { name: 'Vite', tag: 'Build Tool' },
+    ],
+  },
+];

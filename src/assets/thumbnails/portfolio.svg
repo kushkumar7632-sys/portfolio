@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0B1020" />
+  <rect x="24" y="24" width="592" height="312" rx="14" fill="#10172A" stroke="#1E293B" stroke-width="1.5" />
+  <!-- Navbar bar -->
+  <rect x="44" y="42" width="552" height="28" rx="8" fill="#161F38" />
+  <rect x="60" y="51" width="64" height="10" rx="3" fill="#6366F1" fill-opacity="0.8" />
+  <rect x="380" y="52" width="38" height="8" rx="3" fill="#475569" />
+  <rect x="430" y="52" width="38" height="8" rx="3" fill="#475569" />
+  <rect x="480" y="52" width="38" height="8" rx="3" fill="#475569" />
+  <rect x="530" y="52" width="46" height="8" rx="3" fill="#3B82F6" fill-opacity="0.7" />
+  <!-- Hero split -->
+  <rect x="44" y="96" width="126" height="16" rx="8" fill="#6366F1" fill-opacity="0.2" stroke="#6366F1" stroke-opacity="0.5" />
+  <rect x="44" y="128" width="276" height="22" rx="5" fill="#E2E8F0" fill-opacity="0.85" />
+  <rect x="44" y="160" width="224" height="14" rx="4" fill="#3B82F6" fill-opacity="0.6" />
+  <rect x="44" y="188" width="290" height="10" rx="3" fill="#475569" />
+  <rect x="44" y="206" width="260" height="10" rx="3" fill="#475569" />
+  <rect x="44" y="236" width="112" height="32" rx="8" fill="#6366F1" />
+  <rect x="168" y="236" width="112" height="32" rx="8" fill="#161F38" stroke="#334155" />
+  <!-- Portrait ring -->
+  <circle cx="486" cy="184" r="76" fill="#0B1020" stroke="#6366F1" stroke-width="2.5" stroke-opacity="0.7" />
+  <circle cx="486" cy="184" r="56" fill="#161F38" stroke="#3B82F6" stroke-opacity="0.4" />
+  <rect x="44" y="294" width="552" height="24" rx="6" fill="#0B1020" stroke="#1E293B" />
+</svg>
