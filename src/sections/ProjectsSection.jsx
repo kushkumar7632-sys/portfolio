@@ -1,20 +1,58 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Eye, ExternalLink, Github } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { featuredProjects } from '../data/projects';
 
+const FILTER_CATEGORIES = ['All', 'Full-Stack', 'Academic', 'Frontend'];
+
 export default function ProjectsSection({ onSelectProject }) {
+  const [activeFilter, setActiveFilter] = useState('All');
+
+  const filteredProjects =
+    activeFilter === 'All'
+      ? featuredProjects
+      : featuredProjects.filter((project) => project.filterGroup === activeFilter);
+
   return (
     <section id="projects" className="py-20 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-        <SectionHeading
-          kicker="03 / Featured Projects"
-          title="Selected Web Applications"
-          description="Practical full-stack, academic management, and frontend projects built with clean architecture."
-        />
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <SectionHeading
+            kicker="03 / Featured Projects"
+            title="Selected Web Applications"
+            description="Practical full-stack, academic management, and frontend projects built with clean architecture."
+            className="mb-0"
+          />
+
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 self-start md:self-auto"
+          >
+            {FILTER_CATEGORIES.map((category) => {
+              const isSelected = activeFilter === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveFilter(category)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                    isSelected
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {featuredProjects.map((project) => (
+          {filteredProjects.map((project) => (
             <article
               key={project.id}
               className="group flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5"
@@ -42,22 +80,18 @@ export default function ProjectsSection({ onSelectProject }) {
                 </p>
 
                 {/* Tech Badges */}
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.techStack.length > 0 ? (
-                    project.techStack.map((tech) => (
+                {project.techStack.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.techStack.map((tech) => (
                       <span
                         key={tech}
                         className="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-navy-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80"
                       >
                         {tech}
                       </span>
-                    ))
-                  ) : (
-                    <span className="px-2.5 py-1 rounded-md text-xs font-mono bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">
-                      {project.techStackNote || 'Tech stack pending verification'}
-                    </span>
-                  )}
-                </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* Action Row */}
                 <div className="mt-auto pt-6 flex flex-wrap items-center gap-2.5">

@@ -1,10 +1,16 @@
 import React from 'react';
 
-export default function SectionHeading({ kicker, title, description, align = 'left' }) {
+export default function SectionHeading({
+  kicker,
+  title,
+  description,
+  align = 'left',
+  className = 'mb-12',
+}) {
   const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
 
   return (
-    <div className={`max-w-2xl mb-12 ${alignClass}`}>
+    <div className={`max-w-2xl ${alignClass} ${className}`}>
       {kicker && (
         <p className="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2.5">
           {kicker}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Terminal } from 'lucide-react';
 
-export default function NotFound({ onGoHome }) {
+export default function NotFound({ onGoHome, homeHref = './' }) {
   return (
     <main className="min-h-screen flex items-center justify-center px-4 bg-slate-50 dark:bg-navy-950 bg-grid-pattern">
       <div className="max-w-md w-full text-center p-8 rounded-2xl bg-white/90 dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 shadow-xl">
@@ -18,7 +18,7 @@ export default function NotFound({ onGoHome }) {
           The route you requested does not exist on this portfolio. Return to the main page to view projects, skills, and contact details.
         </p>
         <a
-          href="/"
+          href={homeHref}
           onClick={(e) => {
             if (onGoHome) {
               e.preventDefault();

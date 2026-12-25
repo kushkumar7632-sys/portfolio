@@ -14,6 +14,9 @@
     />
     <meta name="author" content="Kush Kumar" />
     <meta name="theme-color" content="#060913" />
+    <!-- Optional: add your deployed canonical URL once live, e.g.:
+    <link rel="canonical" href="https://your-domain.com/" />
+    -->
 
     <!-- Open Graph Metadata -->
     <meta property="og:type" content="website" />
@@ -23,6 +26,10 @@
       content="Computer Science Engineering student and Software Developer focused on Laravel, PHP, MySQL, and full-stack web development."
     />
     <meta property="og:locale" content="en_IN" />
+    <!-- Optional: add deployed og:url and social preview og:image once hosted:
+    <meta property="og:url" content="https://your-domain.com/" />
+    <meta property="og:image" content="https://your-domain.com/og-preview.png" />
+    -->
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -31,8 +38,11 @@
       name="twitter:description"
       content="Software Developer &amp; Laravel Developer portfolio featuring full-stack web applications, GitHub projects, and DSA practice."
     />
+    <!-- Optional: add deployed twitter:image once hosted:
+    <meta name="twitter:image" content="https://your-domain.com/og-preview.png" />
+    -->
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -43,22 +53,27 @@
       (function () {
         try {
           var saved = localStorage.getItem('portfolio-theme');
-          if (saved === 'light') {
+          var isLight = saved === 'light';
+          if (isLight) {
             document.documentElement.classList.remove('dark');
           } else {
             document.documentElement.classList.add('dark');
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', isLight ? '#f8fafc' : '#060913');
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-300">
+  <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-900 dark:selection:text-indigo-200 transition-colors duration-300">
     <div id="root">
       <div id="boot-fallback" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:#060913;color:#e2e8f0;font-family:system-ui,sans-serif;text-align:center;">
         <div style="max-width:520px;border:1px solid #1e293b;background:#0b1020;border-radius:16px;padding:28px;">
           <h2 style="margin:0 0 10px;font-size:20px;color:#fff;">Start the Vite Dev Server to View This Portfolio</h2>
           <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#94a3b8;">
-            This React + Vite project cannot run directly from <code style="color:#818cf8;">index.html</code> via Live Server or <code style="color:#818cf8;">file://</code>.
+            This React + Vite project cannot run directly via <code style="color:#818cf8;">file://</code>.
           </p>
           <p style="margin:0;font-size:13px;color:#cbd5e1;">
             Run <code style="background:#161f38;padding:4px 8px;border-radius:6px;color:#818cf8;">npm run dev</code> in the project folder and open <code style="color:#60a5fa;">http://localhost:5173/</code>.
@@ -67,10 +82,10 @@
       </div>
     </div>
     <script>
-      setTimeout(function () {
+      if (window.location.protocol === 'file:') {
         var fb = document.getElementById('boot-fallback');
         if (fb) fb.style.display = 'flex';
-      }, 1500);
+      }
     </script>
     <noscript>
       <div style="padding:24px;text-align:center;color:#e2e8f0;background:#060913;font-family:system-ui,sans-serif;">

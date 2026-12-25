@@ -19,13 +19,24 @@ import ProjectsSection from './sections/ProjectsSection';
 import ResumeSection from './sections/ResumeSection';
 import SkillsSection from './sections/SkillsSection';
 
+const KNOWN_HOME_PATHS = new Set([
+  '/',
+  '',
+  '/index.html',
+  '/portfolio',
+  '/portfolio/',
+  '/portfolio/index.html',
+]);
+
 function isHomePath(pathname) {
-  return (
-    pathname === '/' ||
-    pathname === '' ||
-    pathname === '/index.html' ||
-    pathname.endsWith('/index.html')
-  );
+  return KNOWN_HOME_PATHS.has(pathname) || pathname.endsWith('/index.html');
+}
+
+function getHomePath(pathname) {
+  if (pathname === '/portfolio' || pathname.startsWith('/portfolio/')) {
+    return '/portfolio/';
+  }
+  return '/';
 }
 
 export default function App() {
@@ -43,11 +54,13 @@ export default function App() {
   }, []);
 
   if (!isHomePath(pathname)) {
+    const homeHref = getHomePath(pathname);
     return (
       <NotFound
+        homeHref={homeHref}
         onGoHome={() => {
-          window.history.pushState({}, '', '/');
-          setPathname('/');
+          window.history.pushState({}, '', homeHref);
+          setPathname(homeHref);
         }}
       />
     );
@@ -55,9 +68,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-indigo-600 focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <HeroSection resumeStatus={resumeStatus} />
         <AboutSection />
         <SkillsSection />

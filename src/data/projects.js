@@ -8,6 +8,7 @@ export const featuredProjects = [
     id: 'job-portal',
     title: 'JobPortal',
     category: 'Full-Stack Laravel Application',
+    filterGroup: 'Full-Stack',
     shortDescription:
       'A full-stack job portal application that connects students and companies with an administrative management system.',
     fullDescription:
@@ -29,12 +30,12 @@ export const featuredProjects = [
     ],
     githubUrl: 'https://github.com/kushkumar7632-sys/job-portal',
     liveUrl: null,
-    verificationNote: 'Repository verified from GitHub profile (kushkumar7632-sys/job-portal).',
   },
   {
     id: 'student-management-system',
     title: 'Student Management System',
     category: 'Academic Management System',
+    filterGroup: 'Academic',
     shortDescription:
       'A Laravel-based student management application designed to manage student information and academic records.',
     fullDescription:
@@ -52,19 +53,18 @@ export const featuredProjects = [
     ],
     githubUrl: null,
     liveUrl: null,
-    verificationNote: 'Public GitHub repository not yet linked on kushkumar7632-sys.',
   },
   {
     id: 'beu-vision',
     title: 'BEU Vision',
     category: 'Educational Resource Platform',
+    filterGroup: 'Academic',
     shortDescription:
       'An educational platform designed to help engineering students access academic resources.',
     fullDescription:
       'An engineering student portal focused on organizing semester-wise and branch-wise study materials, question papers, notes, syllabus documents, and PDF resources in one accessible place.',
     thumbnail: beuVisionThumb,
     techStack: [],
-    techStackNote: 'Tech stack pending repository verification',
     features: [
       'Semester-wise Study Materials',
       'Branch-wise Resources',
@@ -75,13 +75,12 @@ export const featuredProjects = [
     ],
     githubUrl: null,
     liveUrl: null,
-    verificationNote:
-      'Repository and exact tech stack will be linked once the BEU Vision repository is published on GitHub.',
   },
   {
     id: 'personal-portfolio',
     title: 'Personal Portfolio Website',
     category: 'Developer Portfolio',
+    filterGroup: 'Frontend',
     shortDescription:
       'A responsive personal portfolio showcasing my development skills, projects, technical experience, and professional journey.',
     fullDescription:
@@ -98,6 +97,5 @@ export const featuredProjects = [
     ],
     githubUrl: 'https://github.com/kushkumar7632-sys/portfolio',
     liveUrl: null,
-    verificationNote: 'Repository linked to kushkumar7632-sys/portfolio.',
   },
 ];

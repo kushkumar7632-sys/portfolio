@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, ExternalLink, Github, Info, Mail, MapPin, Send, User } from 'lucide-react';
+import { AlertCircle, Check, CheckCircle2, Copy, ExternalLink, Github, Info, Mail, MapPin, Send, User } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { profileData } from '../data/profile';
 
@@ -288,7 +288,13 @@ export default function ContactSection() {
                   }`}
                 >
                   <div className="flex items-start gap-2.5">
-                    <Info className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
+                    {status.type === 'success' ? (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    ) : status.type === 'error' ? (
+                      <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                    ) : (
+                      <Info className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
+                    )}
                     <p>{status.message}</p>
                   </div>
                   {status.mailtoUrl && (

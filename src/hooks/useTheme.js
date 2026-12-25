@@ -16,6 +16,12 @@ export function useTheme() {
     } else {
       root.classList.remove('dark');
     }
+
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#060913' : '#f8fafc');
+    }
+
     try {
       localStorage.setItem('portfolio-theme', theme);
     } catch {

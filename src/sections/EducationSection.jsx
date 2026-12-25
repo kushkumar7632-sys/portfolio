@@ -4,18 +4,24 @@ import SectionHeading from '../components/SectionHeading';
 import { certifications, educationTimeline } from '../data/education';
 
 export default function EducationSection() {
+  const hasCertifications = certifications.length > 0;
+
   return (
     <section id="education" className="py-20 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
         <SectionHeading
-          kicker="05 / Education & Credentials"
+          kicker="05 / Education"
           title="Academic Background"
-          description="Formal computer science education and verified certifications."
+          description={
+            hasCertifications
+              ? 'Formal computer science education and verified certifications.'
+              : 'Formal computer science and engineering education.'
+          }
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Education Timeline */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className={`${hasCertifications ? 'lg:col-span-7' : 'lg:col-span-12'} space-y-5`}>
             {educationTimeline.map((edu) => (
               <div
                 key={edu.id}
@@ -58,17 +64,17 @@ export default function EducationSection() {
             ))}
           </div>
 
-          {/* Certifications & Achievements */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 p-6 h-full">
-              <div className="flex items-center gap-2.5 mb-4">
-                <Award className="w-5 h-5 text-indigo-500" />
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-                  Certifications &amp; Achievements
-                </h3>
-              </div>
+          {/* Certifications & Achievements (shown only when verified entries exist) */}
+          {hasCertifications && (
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 p-6 h-full">
+                <div className="flex items-center gap-2.5 mb-4">
+                  <Award className="w-5 h-5 text-indigo-500" />
+                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+                    Certifications &amp; Achievements
+                  </h3>
+                </div>
 
-              {certifications.length > 0 ? (
                 <ul className="space-y-3">
                   {certifications.map((cert) => (
                     <li
@@ -84,22 +90,9 @@ export default function EducationSection() {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  <p className="font-medium text-slate-800 dark:text-slate-200 mb-1">
-                    Verified Credentials Section
-                  </p>
-                  <p>
-                    No unverified certifications are listed here. Verified course certificates, hackathon achievements, and technical credentials can be added directly in{' '}
-                    <code className="font-mono text-xs text-indigo-600 dark:text-indigo-400">
-                      src/data/education.js
-                    </code>
-                    .
-                  </p>
-                </div>
-              )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

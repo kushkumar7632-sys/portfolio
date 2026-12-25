@@ -6,7 +6,7 @@ export const profileData = {
   heroTitle: 'Software Developer & Laravel Developer',
   professionalTitle: 'Software Developer | Laravel Developer | Full Stack Web Developer',
   intro:
-    "Hi, I'm Kush Kumar, a Computer Science Engineering student and passionate Software Developer. I enjoy building practical web applications, solving problems, and turning ideas into functional digital experiences. My primary focus is Laravel and full-stack web development. I continuously explore new technologies and work on real-world projects to improve my engineering skills.",
+    'Computer Science Engineering student building practical, database-driven web applications with Laravel, PHP, MySQL, and modern JavaScript.',
 
   about: {
     paragraphs: [
@@ -21,8 +21,7 @@ export const profileData = {
       { label: 'Location', value: 'Sitamarhi, Bihar, India' },
       { label: 'Expected Graduation', value: '2029' },
       { label: 'Languages', value: 'Hindi, English' },
-      { label: 'Primary Focus', value: 'Web Development' },
-      { label: 'Current Focus', value: 'Full Stack Development' },
+      { label: 'Focus', value: 'Full-Stack Web Development' },
     ],
   },
 
@@ -73,7 +72,7 @@ export const profileData = {
 
   resume: {
     // Place your actual PDF resume at public/assets/resume.pdf
-    filePath: '/assets/resume.pdf',
+    filePath: `${import.meta.env.BASE_URL}assets/resume.pdf`,
     downloadFileName: 'Kush_Kumar_Resume.pdf',
   },
 };

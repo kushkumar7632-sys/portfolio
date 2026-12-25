@@ -61,16 +61,15 @@ export default function DsaSection() {
               </a>
             </div>
 
-            {/* LeetCode Profile Placeholder */}
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-800">
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  LeetCode Profile
-                </span>
-                <Terminal className="w-3.5 h-3.5 text-slate-400" />
-              </div>
-
-              {social.leetcodeUrl ? (
+            {/* LeetCode Profile (shown only when URL is provided) */}
+            {social.leetcodeUrl && (
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-800">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    LeetCode Profile
+                  </span>
+                  <Terminal className="w-3.5 h-3.5 text-slate-400" />
+                </div>
                 <a
                   href={social.leetcodeUrl}
                   target="_blank"
@@ -80,16 +79,8 @@ export default function DsaSection() {
                   Open LeetCode Profile
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
-              ) : (
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  LeetCode profile URL placeholder — set{' '}
-                  <code className="font-mono text-indigo-600 dark:text-indigo-400">
-                    social.leetcodeUrl
-                  </code>{' '}
-                  in <code className="font-mono">src/data/profile.js</code> to enable the direct profile link.
-                </p>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Right Core Topics Grid */}

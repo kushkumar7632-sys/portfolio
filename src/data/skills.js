@@ -9,6 +9,7 @@ export const skillCategories = [
       { name: 'HTML5', tag: 'Semantic Markup' },
       { name: 'CSS3', tag: 'Flexbox & Grid' },
       { name: 'JavaScript', tag: 'ES6+ & DOM' },
+      { name: 'React', tag: 'Component UI' },
       { name: 'Bootstrap', tag: 'UI Components' },
       { name: 'Tailwind CSS', tag: 'Utility-First UI' },
     ],

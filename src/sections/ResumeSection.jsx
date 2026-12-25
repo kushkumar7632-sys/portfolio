@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Eye, FileText, Mail, Info } from 'lucide-react';
+import { Download, Eye, FileText, Mail } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { profileData } from '../data/profile';
 
@@ -15,7 +15,7 @@ export default function ResumeSection({ resumeStatus }) {
         <SectionHeading
           kicker="08 / Curriculum Vitae"
           title="Resume"
-          description="Download or preview my latest resume for internship and software engineering opportunities."
+          description="Download or request my latest resume for internship and software engineering opportunities."
         />
 
         <div className="rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
@@ -32,15 +32,9 @@ export default function ResumeSection({ resumeStatus }) {
                   PDF resume is ready to view in browser or download directly.
                 </p>
               ) : (
-                <div className="mt-1.5 space-y-1.5">
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
-                    Resume PDF is not uploaded yet. To avoid serving a placeholder document, direct download will activate automatically once your real file is added.
-                  </p>
-                  <p className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
-                    <Info className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                    Add your file at <code className="text-indigo-600 dark:text-indigo-400">public/assets/resume.pdf</code>
-                  </p>
-                </div>
+                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+                  My latest resume is available upon email request for internship and software development opportunities.
+                </p>
               )}
             </div>
           </div>

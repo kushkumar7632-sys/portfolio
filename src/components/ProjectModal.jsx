@@ -1,17 +1,60 @@
-import React, { useEffect } from 'react';
-import { CheckCircle2, ExternalLink, Github, Info, X } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { CheckCircle2, ExternalLink, Github, X } from 'lucide-react';
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export default function ProjectModal({ project, onClose }) {
+  const modalRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const previousFocusRef = useRef(null);
+
   useEffect(() => {
     if (!project) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
+
+    previousFocusRef.current = document.activeElement;
     document.body.style.overflow = 'hidden';
+
+    // Focus the close button on open
+    const focusTimer = requestAnimationFrame(() => {
+      closeBtnRef.current?.focus();
+    });
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = Array.from(modalRef.current.querySelectorAll(FOCUSABLE_SELECTOR));
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first || !modalRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !modalRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+
     return () => {
+      cancelAnimationFrame(focusTimer);
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
+      if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+        previousFocusRef.current.focus();
+      }
     };
   }, [project, onClose]);
 
@@ -26,7 +69,8 @@ export default function ProjectModal({ project, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-2xl"
+        ref={modalRef}
+        className="animate-modal-in relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/95 dark:bg-navy-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
@@ -39,6 +83,7 @@ export default function ProjectModal({ project, onClose }) {
             </h3>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Close project details"
@@ -83,11 +128,11 @@ export default function ProjectModal({ project, onClose }) {
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
-              Technology Stack
-            </h4>
-            {project.techStack.length > 0 ? (
+          {project.techStack.length > 0 && (
+            <div>
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                Technology Stack
+              </h4>
               <div className="flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
                   <span
@@ -98,17 +143,6 @@ export default function ProjectModal({ project, onClose }) {
                   </span>
                 ))}
               </div>
-            ) : (
-              <p className="text-sm text-slate-500 dark:text-slate-400 italic">
-                {project.techStackNote || 'Pending repository verification.'}
-              </p>
-            )}
-          </div>
-
-          {project.verificationNote && (
-            <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-100 dark:bg-navy-850 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
-              <Info className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
-              <span>{project.verificationNote}</span>
             </div>
           )}
 

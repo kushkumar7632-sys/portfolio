@@ -1,8 +1,19 @@
-import React from 'react';
-import { Activity, ExternalLink, FolderGit2, GitFork, Github, Star, AlertCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  Activity,
+  AlertCircle,
+  ExternalLink,
+  FolderGit2,
+  GitFork,
+  Github,
+  RefreshCw,
+  Star,
+} from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { profileData } from '../data/profile';
 import { useGitHubData } from '../hooks/useGitHubData';
+
+const INITIAL_REPO_COUNT = 6;
 
 const LANG_COLORS = {
   Blade: 'bg-rose-500',
@@ -46,7 +57,13 @@ function describeEvent(ev) {
 }
 
 export default function GitHubSection() {
-  const { loading, error, profile, repos, events } = useGitHubData(profileData.social.githubUsername);
+  const { loading, error, profile, repos, events, retry } = useGitHubData(
+    profileData.social.githubUsername
+  );
+  const [showAllRepos, setShowAllRepos] = useState(false);
+
+  const visibleRepos = showAllRepos ? repos : repos.slice(0, INITIAL_REPO_COUNT);
+  const hasMoreRepos = repos.length > INITIAL_REPO_COUNT;
 
   return (
     <section
@@ -59,12 +76,13 @@ export default function GitHubSection() {
             kicker="04 / Open Source & Code"
             title="GitHub Profile & Repositories"
             description="Live public repository data fetched directly from the official GitHub REST API."
+            className="mb-0"
           />
           <a
             href={profileData.social.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="self-start sm:self-auto mb-4 sm:mb-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity shrink-0"
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity shrink-0"
           >
             <Github className="w-4 h-4" />
             @{profileData.social.githubUsername}
@@ -98,16 +116,26 @@ export default function GitHubSection() {
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
               {error}
             </p>
-            <a
-              href={profileData.social.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
-            >
-              <Github className="w-4 h-4" />
-              Visit GitHub Profile
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={retry}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-indigo-500/60 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >
+                <RefreshCw className="w-4 h-4" />
+                Retry
+              </button>
+              <a
+                href={profileData.social.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
+              >
+                <Github className="w-4 h-4" />
+                Visit GitHub Profile
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         )}
 
@@ -155,54 +183,70 @@ export default function GitHubSection() {
             )}
 
             {/* Repositories Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {repos.map((repo) => (
-                <a
-                  key={repo.id}
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 p-5 hover:border-indigo-500/50 transition-all shadow-sm"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <FolderGit2 className="w-4 h-4 text-indigo-500 shrink-0" />
-                        <h4 className="font-semibold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                          {repo.name}
-                        </h4>
+            <div className="space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {visibleRepos.map((repo) => (
+                  <a
+                    key={repo.id}
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 p-5 hover:border-indigo-500/50 transition-all shadow-sm"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <FolderGit2 className="w-4 h-4 text-indigo-500 shrink-0" />
+                          <h4 className="font-semibold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            {repo.name}
+                          </h4>
+                        </div>
+                        <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-500 shrink-0 mt-1" />
                       </div>
-                      <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-500 shrink-0 mt-1" />
+
+                      <p className="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
+                        {repo.description || 'Public repository on GitHub.'}
+                      </p>
                     </div>
 
-                    <p className="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
-                      {repo.description || 'Public repository on GitHub.'}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                    <div className="flex items-center gap-3">
-                      {repo.language && (
-                        <span className="inline-flex items-center gap-1.5 font-mono">
-                          <span
-                            className={`w-2.5 h-2.5 rounded-full ${LANG_COLORS[repo.language] || 'bg-indigo-500'}`}
-                          />
-                          {repo.language}
+                    <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center gap-3">
+                        {repo.language && (
+                          <span className="inline-flex items-center gap-1.5 font-mono">
+                            <span
+                              className={`w-2.5 h-2.5 rounded-full ${LANG_COLORS[repo.language] || 'bg-indigo-500'}`}
+                            />
+                            {repo.language}
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1">
+                          <Star className="w-3.5 h-3.5" />
+                          {repo.stargazers_count}
                         </span>
-                      )}
-                      <span className="inline-flex items-center gap-1">
-                        <Star className="w-3.5 h-3.5" />
-                        {repo.stargazers_count}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <GitFork className="w-3.5 h-3.5" />
-                        {repo.forks_count}
-                      </span>
+                        <span className="inline-flex items-center gap-1">
+                          <GitFork className="w-3.5 h-3.5" />
+                          {repo.forks_count}
+                        </span>
+                      </div>
+                      <span className="text-[11px]">{formatDate(repo.updated_at)}</span>
                     </div>
-                    <span className="text-[11px]">{formatDate(repo.updated_at)}</span>
-                  </div>
-                </a>
-              ))}
+                  </a>
+                ))}
+              </div>
+
+              {hasMoreRepos && (
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllRepos((prev) => !prev)}
+                    className="px-5 py-2.5 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-200 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  >
+                    {showAllRepos
+                      ? 'Show fewer repositories'
+                      : `Show all ${repos.length} repositories`}
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Recent Public Activity & Contributions Note */}

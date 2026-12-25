@@ -113,8 +113,11 @@ export default function HeroSection({ resumeStatus }) {
                   <img
                     src={profileImg}
                     alt={`${profileData.name} portrait`}
-                    className="w-full h-full object-cover"
+                    width={320}
+                    height={320}
                     loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover"
                   />
                 </div>
               </div>

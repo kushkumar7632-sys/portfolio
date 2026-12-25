@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 const CACHE_KEY = 'gh_portfolio_cache_v1';
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 export function useGitHubData(username) {
+  const [reloadCount, setReloadCount] = useState(0);
   const [state, setState] = useState({
     loading: true,
     error: null,
@@ -12,29 +13,41 @@ export function useGitHubData(username) {
     events: [],
   });
 
+  const retry = useCallback(() => {
+    try {
+      sessionStorage.removeItem(CACHE_KEY);
+    } catch {
+      // Ignore storage clear errors
+    }
+    setState((prev) => ({ ...prev, loading: true, error: null }));
+    setReloadCount((c) => c + 1);
+  }, []);
+
   useEffect(() => {
     if (!username) {
       setState({ loading: false, error: 'GitHub username not configured.', profile: null, repos: [], events: [] });
       return;
     }
 
-    try {
-      const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-      if (cachedRaw) {
-        const cached = JSON.parse(cachedRaw);
-        if (cached.username === username && Date.now() - cached.timestamp < CACHE_TTL_MS) {
-          setState({
-            loading: false,
-            error: null,
-            profile: cached.profile,
-            repos: cached.repos,
-            events: cached.events,
-          });
-          return;
+    if (reloadCount === 0) {
+      try {
+        const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached.username === username && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+            setState({
+              loading: false,
+              error: null,
+              profile: cached.profile,
+              repos: cached.repos,
+              events: cached.events,
+            });
+            return;
+          }
         }
+      } catch {
+        // Ignore cache read failures
       }
-    } catch {
-      // Ignore cache read failures
     }
 
     const controller = new AbortController();
@@ -105,7 +118,7 @@ export function useGitHubData(username) {
 
     fetchGitHub();
     return () => controller.abort();
-  }, [username]);
+  }, [username, reloadCount]);
 
-  return state;
+  return { ...state, retry };
 }
