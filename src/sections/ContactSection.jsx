@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { AlertCircle, Check, CheckCircle2, Copy, ExternalLink, Github, Info, Mail, MapPin, Send, User } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { profileData } from '../data/profile';
+import { isFirebaseConfigured, saveContactMessage } from '../lib/firebase';
 
 const INITIAL_FORM = {
   name: '',
   email: '',
   subject: '',
   message: '',
+  website: '', // honeypot field for basic spam filtering
 };
 
 export default function ContactSection() {
@@ -19,19 +21,34 @@ export default function ContactSection() {
 
   const validate = () => {
     const nextErrors = {};
-    if (!form.name.trim() || form.name.trim().length < 2) {
+    const trimmedName = form.name.trim();
+    const trimmedEmail = form.email.trim();
+    const trimmedSubject = form.subject.trim();
+    const trimmedMessage = form.message.trim();
+
+    if (!trimmedName || trimmedName.length < 2) {
       nextErrors.name = 'Please enter your name (at least 2 characters).';
+    } else if (trimmedName.length > 120) {
+      nextErrors.name = 'Name must be 120 characters or fewer.';
     }
+
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(form.email.trim())) {
+    if (!emailPattern.test(trimmedEmail) || trimmedEmail.length > 200) {
       nextErrors.email = 'Please enter a valid email address.';
     }
-    if (!form.subject.trim() || form.subject.trim().length < 3) {
+
+    if (!trimmedSubject || trimmedSubject.length < 3) {
       nextErrors.subject = 'Please enter a short subject.';
+    } else if (trimmedSubject.length > 200) {
+      nextErrors.subject = 'Subject must be 200 characters or fewer.';
     }
-    if (!form.message.trim() || form.message.trim().length < 10) {
+
+    if (!trimmedMessage || trimmedMessage.length < 10) {
       nextErrors.message = 'Please write a message (at least 10 characters).';
+    } else if (trimmedMessage.length > 3000) {
+      nextErrors.message = 'Message must be 3000 characters or fewer.';
     }
+
     return nextErrors;
   };
 
@@ -59,6 +76,42 @@ export default function ContactSection() {
       return;
     }
 
+    // Silently ignore obvious bot submissions filling the hidden honeypot input.
+    if (form.website.trim()) {
+      setStatus({ type: 'success', message: 'Thank you! Your message has been sent.' });
+      setForm(INITIAL_FORM);
+      return;
+    }
+
+    const payload = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      subject: form.subject.trim(),
+      message: form.message.trim(),
+    };
+
+    if (isFirebaseConfigured) {
+      setSubmitting(true);
+      setStatus(null);
+      try {
+        await saveContactMessage(payload);
+        setStatus({
+          type: 'success',
+          message: 'Thank you! Your message has been saved. I will get back to you soon.',
+        });
+        setForm(INITIAL_FORM);
+      } catch {
+        setStatus({
+          type: 'error',
+          message: 'Could not save your message right now. You can still send it via your email client below.',
+          mailtoUrl: buildMailtoUrl(),
+        });
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
     if (!profileData.contact.formEndpoint) {
       setStatus({
         type: 'info',
@@ -74,7 +127,7 @@ export default function ContactSection() {
       const res = await fetch(profileData.contact.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error('Failed to send message.');
       setStatus({ type: 'success', message: 'Thank you! Your message has been delivered.' });
@@ -198,6 +251,20 @@ export default function ContactSection() {
               noValidate
               className="rounded-2xl bg-white dark:bg-navy-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5 shadow-sm"
             >
+              {/* Hidden honeypot field to filter basic spam bots */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={handleChange}
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
